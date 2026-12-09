@@ -2,8 +2,13 @@ package main
 
 import (
 	"log"
+
+	"sagala-be/internal/delivery/http/handler"
+	"sagala-be/internal/delivery/http/route"
 	"sagala-be/internal/platform/config"
 	"sagala-be/internal/platform/database"
+	"sagala-be/internal/repository"
+	"sagala-be/internal/usecase"
 
 	"github.com/gin-gonic/gin"
 )
@@ -13,10 +18,15 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
 	db, err := database.ConnectPostgres(cfg)
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	productRepository := repository.NewProductRepository(db)
+	productUsecase := usecase.NewProductUsecase(productRepository)
+	productHandler := handler.NewProductHandler(productUsecase)
 
 	router := gin.Default()
 
@@ -26,11 +36,13 @@ func main() {
 			"database": "connected",
 		})
 	})
+
+	v1 := router.Group("/v1")
+	route.RegisterProductRoutes(v1, productHandler)
+
 	log.Printf("server running on port %s", cfg.AppPort)
 
 	if err := router.Run(":" + cfg.AppPort); err != nil {
 		log.Fatal(err)
 	}
-
-	_ = db
 }
