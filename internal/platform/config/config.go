@@ -29,10 +29,10 @@ func Load() (*Config, error) {
 		AppPort: getEnv("APP_PORT", "8080"),
 		Database: DatabaseConfig{
 			Host:     getEnv("DB_HOST", "localhost"),
-			Port:     getEnv("DB_PORT", "5432"),
+			Port:     getEnv("DB_PORT", "5438"),
 			Name:     getEnv("DB_NAME", "sagala"),
 			User:     getEnv("DB_USER", "postgres"),
-			Password: getEnv("DB_PASSWORD", ""),
+			Password: getEnv("DB_PASSWORD", "postgres"),
 			SSLMode:  getEnv("DB_SSL_MODE", "disable"),
 		},
 	}, nil

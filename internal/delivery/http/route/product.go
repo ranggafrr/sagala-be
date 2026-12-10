@@ -13,4 +13,8 @@ func RegisterProductRoutes(
 	products := v1.Group("/products")
 
 	products.POST("", productHandler.CreateProduct)
+	products.GET("", productHandler.ListProducts)
+	products.GET("/:id", productHandler.GetProduct)
+	products.PUT("/:id", productHandler.UpdateProduct)
+	products.DELETE("/:id", productHandler.DeleteProduct)
 }
