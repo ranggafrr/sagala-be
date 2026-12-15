@@ -7,11 +7,11 @@ import (
 )
 
 type ProductGroup struct {
-	ID        uuid.UUID `gorm:"column:product_id;type:uuid;primaryKey"`
+	ID        uuid.UUID `gorm:"column:id;type:uuid;primaryKey"`
 	Name      string    `gorm:"column:name;size:100;not null"`
-	Category  string    `gorm:"column:category;size:100;not null"`
-	Image     int64     `gorm:"column:base_price"`
-	Banner    int64     `gorm:"column:selling_price"`
+	Category  uuid.UUID `gorm:"column:category;type:uuid;not null"`
+	Image     string    `gorm:"column:image"`
+	Banner    string    `gorm:"column:banner"`
 	IsActive  bool      `gorm:"column:is_active"`
 	CreatedBy string    `gorm:"column:created_by;size:100"`
 	UpdatedBy string    `gorm:"column:updated_by;size:100"`
@@ -20,21 +20,21 @@ type ProductGroup struct {
 }
 
 type CreateProductGroupRequest struct {
-	Name      string `json:"name"`
-	Category  string `json:"category"`
-	Image     string `json:"image"`
-	Banner    string `json:"banner"`
-	IsActive  bool   `json:"is_active"`
-	CreatedBy string `json:"created_by"`
+	Name      string    `json:"name"`
+	Category  uuid.UUID `json:"category"`
+	Image     string    `json:"image"`
+	Banner    string    `json:"banner"`
+	IsActive  bool      `json:"is_active"`
+	CreatedBy string    `json:"created_by"`
 }
 
 type UpdateProductGroupRequest struct {
-	Name      string `json:"name"`
-	Category  string `json:"category"`
-	Image     string `json:"image"`
-	Banner    string `json:"banner"`
-	IsActive  bool   `json:"is_active"`
-	UpdatedBy string `json:"updated_by"`
+	Name      string    `json:"name"`
+	Category  uuid.UUID `json:"category"`
+	Image     string    `json:"image"`
+	Banner    string    `json:"banner"`
+	IsActive  bool      `json:"is_active"`
+	UpdatedBy string    `json:"updated_by"`
 }
 type ProductGroupResponse struct {
 	GroupId   uuid.UUID `json:"id"`

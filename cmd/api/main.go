@@ -30,6 +30,9 @@ func main() {
 	categoryRepository := repository.NewCategoryRepository(db)
 	categoryUsecase := usecase.NewCategoryUsecase(categoryRepository)
 	categoryHandler := handler.NewCategoryHandler(categoryUsecase)
+	productGroupRepository := repository.NewProductGroupRepository(db)
+	productGroupUsecase := usecase.NewProductGroupUsecase(productGroupRepository)
+	productGroupHandler := handler.NewProductGroupHandler(productGroupUsecase)
 
 	router := gin.Default()
 
@@ -43,6 +46,7 @@ func main() {
 	v1 := router.Group("/v1")
 	route.RegisterProductRoutes(v1, productHandler)
 	route.RegisterCategoryRoutes(v1, categoryHandler)
+	route.RegisterProductGroupRoutes(v1, productGroupHandler)
 
 	log.Printf("server running on port %s", cfg.AppPort)
 
